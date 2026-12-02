@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""Deterministic verification script for Xi Cui's MA thesis workbook (Rev10 / Thesis Rev12).
+"""Deterministic verification script for Xi Cui's MA thesis workbook (Rev11 / Thesis Rev13).
 
 Pure Python 3 standard library (zero third-party dependencies).
 Reads Xi_Cui_Methods_and_Results_Workbook.xlsx and verifies:
-  1. Screening totals (Table 1) and four-dimension resolution counts
+  1. Screening totals (Table 1) and four-dimension resolution counts (999/1,058)
   2. Distinct NOW article counts (NOW text ID)
   3. One-way distributions (Tables 3-4, Figures 1-3) and verb-form counts
   4. Cross-tabulations (Tables 5-6, Referent x Polarity, Syntax x Referent, T + 0, evaluated-subset polarity by attribution)
   5. Period trends (Figure 5 & Panel F: full, lemma-captured, first-lemma, AI-excluded)
   6. Regional subsamples, template-source attribution (Table 7), and Indian-portal URL sensitivity check
-  7. 26-record alternative-coding sensitivity check (Appendix C & Sensitivity sheet) + V1014/P089 boundary checks
-  8. Slot productivity controls: full-phrase NFKC, CN-only NFKC & head-lemma, audited 531-CN head-lemma
-     (verified 1,058/1,058 against Records col. V and CN_Head_Lemma_Audit_531.csv),
-     and 10,000 size-matched random subsamples of ENTER without replacement (n = 84, seed = 2025)
+  7. 26-record alternative-coding sensitivity check, 15 symmetric function recodings (Function_Recoding_15.csv),
+     mixed-coordination U reclassifications (V0068, V0118), V0407 boundary check, and V1014/P089 checks
+  8. Slot productivity controls: full-phrase NFKC, CN-only NFKC & head-lemma, audited 529-CN head-lemma
+     (verified 1,058/1,058 against Records col. V and 531/531 historical audit rows in CN_Head_Lemma_Audit_531.csv),
+     10,000 size-matched random subsamples of ENTER without replacement (n = 84, seed = 2025) including
+     empirical 2.5%-97.5% quantile intervals, and exact match against Cross analysis!E77 & Results cache
 """
 
 from __future__ import annotations
@@ -69,7 +71,8 @@ INDIAN_PORTAL_MARKERS = (
     "filmibeat", "scoopwhoop", "timesofindia",
 )
 
-# 99 manually audited CN head-lemma overrides (out of 531 CN subjects; 7 uniform rules in Appendix B)
+# 98 active manually audited CN head-lemma overrides across 529 retained CN subjects
+# (V0118 moved from CN to Syntax=U in Rev11 alongside V0068; 7 uniform rules in Appendix B)
 AUDITED_CN_OVERRIDES: dict[str, str] = {
     "P052": "teammate", "P071": "sh*t", "P084": "friend", "N009": "word",
     "N028": "brand", "N040": "superstar", "N100": "qb", "N150": "supercomputer",
@@ -77,7 +80,7 @@ AUDITED_CN_OVERRIDES: dict[str, str] = {
     "N281": "sequence", "V0010": "baby", "V0012": "brand", "V0014": "commentator",
     "V0030": "journalist", "V0055": "no. 1", "V0059": "alum", "V0062": "show",
     "V0067": "founder", "V0073": "2000s", "V0075": "word", "V0084": "guru",
-    "V0104": "bench", "V0112": "husband", "V0118": "diet", "V0141": "twin",
+    "V0104": "bench", "V0112": "husband", "V0141": "twin",
     "V0155": "10", "V0165": "handbag", "V0181": "cream", "V0189": "intelligence",
     "V0190": "bride", "V0204": "friend", "V0206": "flip-flopper", "V0216": "critic",
     "V0222": "leader", "V0235": "brand", "V0236": "retailer", "V0237": "web",
@@ -144,6 +147,7 @@ def read_xlsx_sheets(xlsx_path: Path) -> dict[str, list[list[str]]]:
                     ci = col_ref_to_index(cell_el.attrib["r"])
                     max_col = max(max_col, ci)
                     cell_type = cell_el.attrib.get("t", "")
+                    assert cell_type != "e", f"Formula error cell in {name} at {cell_el.attrib['r']}"
                     v_el = cell_el.find(f"{NS_MAIN}v")
                     is_el = cell_el.find(f"{NS_MAIN}is")
                     if cell_type == "s" and v_el is not None and v_el.text is not None:
@@ -205,11 +209,6 @@ def audited_head_lemma(record_id: str, filler: str, syntax: str) -> str:
     return baseline_head_lemma(filler, syntax)
 
 
-def is_external_voice(voice_label: str) -> bool:
-    vl = (voice_label or "").strip().lower()
-    return not any(marker in vl for marker in INTERNAL_VOICE_MARKERS)
-
-
 def is_indian_portal_url(url: str) -> bool:
     u = (url or "").lower()
     return any(m in u for m in INDIAN_PORTAL_MARKERS)
@@ -236,15 +235,6 @@ def empirical_summary(values: list[float]) -> tuple[float, float, float, float, 
     return mean, q025, q975, ordered[0], ordered[-1]
 
 
-def hypergeometric_expected_productivity(items: list[str], k: int) -> tuple[float, float]:
-    n = len(items)
-    denom = comb(n, k)
-    counts = Counter(items)
-    exp_v = sum(1.0 - comb(n - c, k) / denom for c in counts.values())
-    exp_v1 = sum(c * comb(n - c, k - 1) / denom for c in counts.values())
-    return exp_v / k, exp_v1 / k
-
-
 def period_of(now_date: str) -> str:
     yr = int(now_date[:4])
     if yr <= 2021:
@@ -252,6 +242,15 @@ def period_of(now_date: str) -> str:
     if yr <= 2024:
         return "2022-2024"
     return "2025"
+
+
+def find_companion(xlsx_path: Path, script_dir: Path, names: tuple[str, ...]) -> Path:
+    for base in (xlsx_path.parent, script_dir):
+        for name in names:
+            cand = base / name
+            if cand.is_file():
+                return cand
+    raise FileNotFoundError(f"Missing required companion CSV (tried {names} in {xlsx_path.parent} and {script_dir})")
 
 
 def main() -> int:
@@ -265,7 +264,8 @@ def main() -> int:
         help="Path to Xi_Cui_Methods_and_Results_Workbook.xlsx",
     )
     args = parser.parse_args()
-    xlsx_path = Path(args.workbook)
+    xlsx_path = Path(args.workbook).resolve()
+    script_dir = Path(__file__).resolve().parent
     if not xlsx_path.is_file():
         print(f"ERROR: Workbook not found: {xlsx_path}", file=sys.stderr)
         return 1
@@ -285,7 +285,7 @@ def main() -> int:
     print(f"Sheets verified ({len(sheets)}): {', '.join(sheets.keys())}")
     print("=" * 76)
 
-    # 1. Table 1: Screening ledger
+    # 1. Table 1: Screening ledger & four dimensions resolved
     assert len(records) == 1652
     expected_t1 = {
         "Include": (974, 84, 1058),
@@ -312,8 +312,12 @@ def main() -> int:
 
     res_e = sum(1 for r in ent if is_four_resolved(r))
     res_l = sum(1 for r in lea if is_four_resolved(r))
-    assert (res_e, res_l, res_e + res_l) == (923, 77, 1000)
-    print(f"  Four dimensions resolved: ENTER={res_e}/974 ({pct(res_e, 974)}), LEAVE={res_l}/84 ({pct(res_l, 84)}), Total=1,000/1,058 ({pct(1000, 1058)})")
+    assert (res_e, res_l, res_e + res_l) == (922, 77, 999)
+    # Verify cached Results sheet formula outputs match
+    res_sheet = sheets["Results"]
+    assert res_sheet[8][2] == "922" and res_sheet[8][3] == "77"
+    assert res_sheet[9][2] == "474" and res_sheet[13][2] == "4"
+    print(f"  Four dimensions resolved: ENTER={res_e}/974 ({pct(res_e, 974)}), LEAVE={res_l}/84 ({pct(res_l, 84)}), Total=999/1,058 ({pct(999, 1058)})")
     print()
 
     # 2. Distinct NOW articles
@@ -327,7 +331,7 @@ def main() -> int:
 
     # 3. Tables 3-4 & Figures 1-3 + Verb forms
     print("[3] One-Way Distributions (Tables 3-4, Figures 1-3) & Verb Forms")
-    exp_syntax = {"CN": (476, 55), "PN": (461, 18), "PR": (32, 11), "NUM": (3, 0), "U": (2, 0)}
+    exp_syntax = {"CN": (474, 55), "PN": (461, 18), "PR": (32, 11), "NUM": (3, 0), "U": (4, 0)}
     exp_ref = {"H": (380, 13), "G": (225, 14), "C": (100, 19), "A": (262, 38), "U": (7, 0)}
     exp_func = {"T": (566, 27), "R": (226, 34), "C": (161, 15), "B": (13, 7), "U": (8, 1)}
     exp_pol = {"+": (302, 21), "-": (151, 48), "0": (477, 8), "?": (44, 7)}
@@ -398,7 +402,14 @@ def main() -> int:
             sum(1 for r in sub if r["Function"] == "U"),
         )
         assert got == exp, f"Table 6 mismatch for {fam} {ref}: {got} != {exp}"
-    print("  Table 6 verified: ENTER R H+G=217/226 (96.0%); LEAVE A->R=21/38 (55.3%), 21/34 (61.8%) of R.")
+    # Verify Panel D cached CN/U updates
+    ca = sheets["Cross analysis"]
+    panel_d_idx = next(i for i, r in enumerate(ca) if r and r[0].startswith("Panel D:"))
+    panel_d_cn = next(r for r in ca[panel_d_idx:] if len(r) >= 8 and r[0] == "ENTER" and r[1] == "CN")
+    panel_d_u = next(r for r in ca[panel_d_idx:] if len(r) >= 8 and r[0] == "ENTER" and r[1] == "U")
+    assert panel_d_cn[2] == "474" and panel_d_cn[4] == "87" and panel_d_cn[6] == "208" and panel_d_cn[7] == "4"
+    assert panel_d_u[2] == "4" and panel_d_u[4] == "2" and panel_d_u[7] == "2"
+    print("  Table 6 & Panel D verified: ENTER R H+G=217/226 (96.0%); ENTER CN->A=208/474 (43.9%); LEAVE A->R=21/38 (55.3%), 21/34 (61.8%) of R.")
 
     ent_t0_periods = {
         per: (
@@ -410,7 +421,6 @@ def main() -> int:
     assert ent_t0_periods == {"2019-2021": (34, 158), "2022-2024": (137, 460), "2025": (113, 356)}
     assert sum(1 for r in lea if r["Function"] == "T" and r["Polarity"] == "0") == 5
 
-    # Evaluated-subset polarity split by attribution layer
     ent_ev = [r for r in ent if r["Polarity"] in ("+", "-")]
     lea_ev = [r for r in lea if r["Polarity"] in ("+", "-")]
     assert (sum(r["Polarity"] == "-" for r in ent_ev), len(ent_ev)) == (151, 453)
@@ -483,17 +493,19 @@ def main() -> int:
             len(ev),
         )
         assert got == exp, f"Table 7 mismatch {label}: {got} != {exp}"
+    nonin_lea_portal = [r["ID"] for r in lea if r["Country"] != "IN" and is_indian_portal_url(r["News URL"])]
+    assert nonin_lea_portal == ["V0866", "V0879", "V1008", "V1009", "V1010", "V1014", "V1027", "V1029", "V1033"]
     nonin_lea_clean = [r for r in lea if r["Country"] != "IN" and not is_indian_portal_url(r["News URL"])]
     us_lea_clean = [r for r in lea if r["Country"] == "US" and not is_indian_portal_url(r["News URL"])]
     assert len(nonin_lea_clean) == 47 and sum(r["Polarity"] == "-" for r in nonin_lea_clean) == 25
     assert sum(r["Template source"] == "External" for r in nonin_lea_clean if r["Polarity"] in ("+", "-")) == 14
     assert len(us_lea_clean) == 16 and sum(r["Polarity"] == "-" for r in us_lea_clean) == 7
     assert sum(r["Template source"] == "External" for r in us_lea_clean if r["Polarity"] in ("+", "-")) == 3
-    print("  Table 7 & Indian-portal exclusion verified (Non-IN clean LEAVE n=47: -=53.2%, Ext=14/38=36.8%; US clean n=16: -=43.8%, Ext=3/12=25.0%).")
+    print("  Table 7 & Indian-portal exclusion verified (9 portal IDs; Non-IN clean LEAVE n=47: -=53.2%, Ext=14/38=36.8%; US clean n=16: -=43.8%, Ext=3/12=25.0%).")
     print()
 
-    # 7. Sensitivity + V1014/P089 checks
-    print("[7] Alternative-Coding Sensitivity Check (26 Records) & Boundary Checks")
+    # 7. Sensitivity + Function_Recoding_15.csv + Syntax boundary checks
+    print("[7] Alternative-Coding Sensitivity Check (26 Records), Function_Recoding_15.csv & Boundary Checks")
     assert len(sensitivity) == 26
     for fam, exp_inc, exp_pos, exp_neg, exp_zero, exp_unk in [
         ("ENTER", 972, 289, 141, 477, 65),
@@ -508,30 +520,55 @@ def main() -> int:
             sum(r["Scenario polarity"] == "?" for r in sc_inc),
         )
         assert got == (exp_inc, exp_pos, exp_neg, exp_zero, exp_unk)
-    # V1014 creator-caption check & P089 trope-boundary check
+
+    by_id_inc = {r["ID"]: r for r in included}
+    assert by_id_inc["V0068"]["Syntax"] == "U" and by_id_inc["V0118"]["Syntax"] == "U"
+    assert by_id_inc["V0407"]["Syntax"] == "CN" and by_id_inc["V0407"]["Head lemma"] == "much"
     assert sum(r["Polarity"] == "-" for r in lea if r["Function"] == "R") == 26
-    assert next(r for r in lea if r["ID"] == "V1014")["Function"] == "T"
-    assert next(r for r in ent if r["ID"] == "P089")["Polarity"] == "-"
-    print("  26-record sensitivity verified (ENTER 15.5%->14.5%, LEAVE 57.1%->55.4%); V1014->R yields 26/35 (74.3%); P089->0 yields 150/974 (15.4%).")
+    assert by_id_inc["V1014"]["Function"] == "T"
+    assert by_id_inc["P089"]["Polarity"] == "-"
+
+    recode_csv = find_companion(xlsx_path, script_dir, ("Function_Recoding_15.csv",))
+    with recode_csv.open(encoding="utf-8") as f:
+        recode_rows = list(csv.DictReader(f))
+    assert len(recode_rows) == 15
+    assert sum(1 for r in recode_rows if r["Family"] == "LEAVE") == 11
+    assert sum(1 for r in recode_rows if r["Family"] == "ENTER") == 4
+    for rr in recode_rows:
+        rec = by_id_inc[rr["ID"]]
+        assert rec["Family"] == rr["Family"]
+        assert rec["Filler"] == rr["Filler"]
+        assert rec["Function"] == rr["New_Function_Rev10"]
+        assert rec["Polarity"] == rr["Polarity"]
+        assert rec["News URL"] == rr["Source_URL"]
+        assert rr["Evidence_Cue_and_Rationale"].strip()
+    print(f"  Verified 26-record sensitivity, V0068/V0118=U, V0407=CN (much), and 15/15 records in {recode_csv.name}.")
     print()
 
-    # 8. Audited 531-CN Head-lemma & 10,000 subsamples
-    print("[8] Slot Productivity Controls (Audited 531-CN Head Lemmas) & 10,000 Subsamples")
+    # 8. Audited 529-CN (531-row baseline) Head-lemma & 10,000 subsamples
+    print("[8] Slot Productivity Controls (529 Retained CNs / 531-Row Audit Trail) & 10,000 Subsamples")
     for r in records:
         if r["Main status"] == "Include":
             exp_hl = audited_head_lemma(r["ID"], r["Filler"], r["Syntax"])
             assert r.get("Head lemma") == exp_hl, f"Head lemma mismatch {r['ID']}: {r.get('Head lemma')!r} != {exp_hl!r}"
         else:
             assert not r.get("Head lemma", "").strip()
-    audit_csv = xlsx_path.parent / "CN_Head_Lemma_Audit_531.csv"
-    if audit_csv.is_file():
-        with audit_csv.open(encoding="utf-8") as f:
-            rows_csv = list(csv.DictReader(f))
-        assert len(rows_csv) == 531
-        by_id = {r["ID"]: r["Head lemma"] for r in included}
-        for cr in rows_csv:
-            assert by_id[cr["ID"]] == cr["Revised_Head_Lemma_Rev11"]
-        print("  Verified 531/531 CN rows against CN_Head_Lemma_Audit_531.csv & 1,058/1,058 Include rows.")
+
+    audit_csv = find_companion(xlsx_path, script_dir, ("CN_Head_Lemma_Audit_531.csv", "CN_Head_Lemma_Audit_531_2026-12-02.csv"))
+    with audit_csv.open(encoding="utf-8") as f:
+        rows_csv = list(csv.DictReader(f))
+    assert len(rows_csv) == 531
+    assert sum(1 for cr in rows_csv if cr["Syntax_Rev11"] == "CN") == 529
+    u_csv_ids = {cr["ID"] for cr in rows_csv if cr["Syntax_Rev11"] == "U (mixed coordination)"}
+    assert u_csv_ids == {"V0068", "V0118"}
+    for cr in rows_csv:
+        rec = by_id_inc[cr["ID"]]
+        assert rec["Head lemma"] == cr["Revised_Head_Lemma_Rev11"], f"CSV head lemma mismatch for {cr['ID']}"
+        if cr["ID"] in u_csv_ids:
+            assert rec["Syntax"] == "U"
+        else:
+            assert rec["Syntax"] == "CN"
+    print(f"  Verified 531/531 historical audit rows (529 CN + 2 Syntax=U) in {audit_csv.name} & 1,058/1,058 Include rows.")
 
     ent_full = [norm_full(r["Filler"]) for r in ent]
     lea_full = [norm_full(r["Filler"]) for r in lea]
@@ -549,11 +586,11 @@ def main() -> int:
 
     assert (ef[0], ef[1], ef[2]) == (974, 906, 863) and f"{ef[3]:.3f}" == "0.930" and f"{ef[4]:.3f}" == "0.886"
     assert (lf[0], lf[1], lf[2]) == (84, 75, 70) and f"{lf[3]:.3f}" == "0.893" and f"{lf[4]:.3f}" == "0.833"
-    assert (ec[0], ec[1], ec[2]) == (476, 455, 445) and f"{ec[3]:.3f}" == "0.956" and f"{ec[4]:.3f}" == "0.935"
+    assert (ec[0], ec[1], ec[2]) == (474, 453, 443) and f"{ec[3]:.3f}" == "0.956" and f"{ec[4]:.3f}" == "0.935"
     assert (lc[0], lc[1], lc[2]) == (55, 50, 48) and f"{lc[3]:.3f}" == "0.909" and f"{lc[4]:.3f}" == "0.873"
-    assert (eh[0], eh[1], eh[2]) == (974, 807, 708) and f"{eh[3]:.3f}" == "0.829" and f"{eh[4]:.3f}" == "0.727"
+    assert (eh[0], eh[1], eh[2]) == (974, 808, 710) and f"{eh[3]:.3f}" == "0.830" and f"{eh[4]:.3f}" == "0.729"
     assert (lh[0], lh[1], lh[2]) == (84, 74, 68) and f"{lh[3]:.3f}" == "0.881" and f"{lh[4]:.3f}" == "0.810"
-    assert (ech[0], ech[1], ech[2]) == (476, 357, 291) and f"{ech[3]:.3f}" == "0.750" and f"{ech[4]:.3f}" == "0.611"
+    assert (ech[0], ech[1], ech[2]) == (474, 356, 291) and f"{ech[3]:.3f}" == "0.751" and f"{ech[4]:.3f}" == "0.614"
     assert (lch[0], lch[1], lch[2]) == (55, 49, 46) and f"{lch[3]:.3f}" == "0.891" and f"{lch[4]:.3f}" == "0.836"
 
     rng = random.Random(SUBSAMPLE_SEED)
@@ -569,10 +606,22 @@ def main() -> int:
 
     s_ft, s_fp = empirical_summary(full_ttrs), empirical_summary(full_ps)
     s_ht, s_hp = empirical_summary(head_ttrs), empirical_summary(head_ps)
-    assert f"{s_ft[0]:.3f}" == "0.989" and f"{s_fp[0]:.3f}" == "0.979"
-    assert f"{s_ht[0]:.3f}" == "0.971" and f"{s_hp[0]:.3f}" == "0.946"
-    print(f"  Audited Head-lemma: ENTER V=807, V1=708, TTR=0.829, P=0.727 | LEAVE V=74, V1=68, TTR=0.881, P=0.810")
-    print(f"  Subsamples (n=84, 10,000x): Full TTR={s_ft[0]:.3f} P={s_fp[0]:.3f} | Head TTR={s_ht[0]:.3f} [{s_ht[1]:.3f}, {s_ht[2]:.3f}] P={s_hp[0]:.3f} [{s_hp[1]:.3f}, {s_hp[2]:.3f}]")
+    assert f"{s_ft[0]:.3f}" == "0.989" and f"{s_ft[1]:.3f}" == "0.964" and f"{s_ft[2]:.3f}" == "1.000"
+    assert f"{s_fp[0]:.3f}" == "0.979" and f"{s_fp[1]:.3f}" == "0.929" and f"{s_fp[2]:.3f}" == "1.000"
+    assert f"{s_ht[0]:.3f}" == "0.971" and f"{s_ht[1]:.3f}" == "0.929" and f"{s_ht[2]:.3f}" == "1.000"
+    assert f"{s_hp[0]:.3f}" == "0.946" and f"{s_hp[1]:.3f}" == "0.869" and f"{s_hp[2]:.3f}" == "1.000"
+
+    # Verify Cross analysis!E77 exact quantile strings and wording
+    row_77 = next(r for r in ca if len(r) >= 5 and "10,000 random subsamples" in r[1])
+    e77 = row_77[4]
+    assert "quantile intervals" in e77 and "not population CIs" in e77
+    assert f"full TTR=[{s_ft[1]:.3f}, {s_ft[2]:.3f}]" in e77
+    assert f"P=[{s_fp[1]:.3f}, {s_fp[2]:.3f}]" in e77
+    assert f"audited head TTR=[{s_ht[1]:.3f}, {s_ht[2]:.3f}]" in e77
+    assert f"P=[{s_hp[1]:.3f}, {s_hp[2]:.3f}]" in e77
+
+    print(f"  Audited Head-lemma: ENTER V=808, V1=710, TTR=0.830, P=0.729 | LEAVE V=74, V1=68, TTR=0.881, P=0.810")
+    print(f"  Subsamples (n=84, 10,000x): Full TTR={s_ft[0]:.3f} [{s_ft[1]:.3f}, {s_ft[2]:.3f}] P={s_fp[0]:.3f} [{s_fp[1]:.3f}, {s_fp[2]:.3f}] | Head TTR={s_ht[0]:.3f} [{s_ht[1]:.3f}, {s_ht[2]:.3f}] P={s_hp[0]:.3f} [{s_hp[1]:.3f}, {s_hp[2]:.3f}]")
     print("=" * 76)
     print("ALL CHECKS PASSED SUCCESSFULLY.")
     return 0
