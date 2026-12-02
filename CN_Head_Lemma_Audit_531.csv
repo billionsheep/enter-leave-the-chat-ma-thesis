@@ -1,0 +1,532 @@
+ID,Family,Filler,Old_Head_Lemma_Rev9,Revised_Head_Lemma_Rev11,Changed,Rule_Note
+P001,ENTER,a third number,number,number,NO,Verified unchanged
+P002,ENTER,climate change,change,change,NO,Verified unchanged
+P004,ENTER,Baby,baby,baby,NO,Verified unchanged
+P005,ENTER,location-based media,media,media,NO,Verified unchanged
+P006,ENTER,your new everything dress,dress,dress,NO,Verified unchanged
+P008,ENTER,a body language expert,expert,expert,NO,Verified unchanged
+P011,ENTER,autism,autism,autism,NO,Verified unchanged
+P013,ENTER,a new style,style,style,NO,Verified unchanged
+P019,ENTER,augmented reality,reality,reality,NO,Verified unchanged
+P022,ENTER,Volkswagen's all-new Amarok dual cab ute,ute,ute,NO,Verified unchanged
+P023,ENTER,a new McFlurry,mcflurry,mcflurry,NO,Verified unchanged
+P028,ENTER,agentic AI,ai,ai,NO,Verified unchanged
+P032,ENTER,cultural capital,capital,capital,NO,Verified unchanged
+P033,ENTER,a hot new sneaker collaboration,collaboration,collaboration,NO,Verified unchanged
+P034,ENTER,a well-known figure,figure,figure,NO,Verified unchanged
+P038,ENTER,one of the most frustratingly evil characters in The Boys universe,one,one,NO,Verified unchanged
+P040,ENTER,Pumpkin,pumpkin,pumpkin,NO,Verified unchanged
+P041,ENTER,the queen,queen,queen,NO,Verified unchanged
+P048,ENTER,the AI customer,customer,customer,NO,Verified unchanged
+P052,ENTER,former Dolphins teammate Adam Butler,butler,teammate,YES,Appositive CN descriptor + proper name
+P053,ENTER,a new contender,contender,contender,NO,Verified unchanged
+P055,ENTER,AI,ai,ai,NO,Verified unchanged
+P058,ENTER,Vibe dining,dining,dining,NO,Verified unchanged
+P063,ENTER,Hybrid quantum computing,computing,computing,NO,Verified unchanged
+P065,ENTER,Hybrid fuel economy,economy,economy,NO,Verified unchanged
+P069,ENTER,variance,variance,variance,NO,Verified unchanged
+P071,ENTER,thick sh*t,t,sh*t,YES,Censored tokenisation preserved (sh*t)
+P073,ENTER,a brand-new six-team league,league,league,NO,Verified unchanged
+P074,ENTER,Baby,baby,baby,NO,Verified unchanged
+P078,ENTER,a third party,party,party,NO,Verified unchanged
+P083,ENTER,a new acne treatment,treatment,treatment,NO,Verified unchanged
+P084,ENTER,Hailey's best friend Kylie Jenner,jenner,friend,YES,Appositive CN descriptor + proper name
+P088,ENTER,the 2024 iPhone App of the Year,app,app,NO,Verified unchanged
+P089,ENTER,Another Big Bad,bad,bad,NO,Verified unchanged
+P091,ENTER,jellyfish parenting,parenting,parenting,NO,Verified unchanged
+P093,ENTER,a new character,character,character,NO,Verified unchanged
+N003,ENTER,unmistakable timbre of Sir Patrick Stewart,timbre,timbre,NO,Verified unchanged
+N009,ENTER,the word 'ergonomics',ergonomics,word,YES,Metalinguistic head noun (word/term)
+N012,ENTER,A former RBA board member,member,member,NO,Verified unchanged
+N017,ENTER,his eponymous house,house,house,NO,Verified unchanged
+N018,ENTER,our 80-year-old chaotic queen,queen,queen,NO,Verified unchanged
+N024,ENTER,a fifth QB option,option,option,NO,Verified unchanged
+N028,ENTER,Beauty and personal care brand Blume,blume,brand,YES,Appositive CN descriptor + proper name
+N030,ENTER,The life of the party,life,life,NO,Verified unchanged
+N040,ENTER,office superstar formerly known as The Rock,rock,superstar,YES,Post-modifying phrase/clause stripped
+N043,ENTER,initiative from the Maine Community College System,initiative,initiative,NO,Verified unchanged
+N047,ENTER,cyberbullying,cyberbullying,cyberbullying,NO,Verified unchanged
+N048,ENTER,Mildew,mildew,mildew,NO,Verified unchanged
+N064,ENTER,Body positivity,positivity,positivity,NO,Verified unchanged
+N065,ENTER,SpongeBob SquarePants' sexuality,sexuality,sexuality,NO,Verified unchanged
+N068,ENTER,Another spatial computing device,device,device,NO,Verified unchanged
+N069,ENTER,AI,ai,ai,NO,Verified unchanged
+N073,ENTER,Another IPL device,device,device,NO,Verified unchanged
+N077,ENTER,my new 2024 hyperfixation frozen dessert,dessert,dessert,NO,Verified unchanged
+N078,ENTER,another name,name,name,NO,Verified unchanged
+N079,ENTER,Polyamory,polyamory,polyamory,NO,Verified unchanged
+N083,ENTER,The Queen,queen,queen,NO,Verified unchanged
+N084,ENTER,the pink flag,flag,flag,NO,Verified unchanged
+N085,ENTER,A new generation,generation,generation,NO,Verified unchanged
+N089,ENTER,Audrey Hepburn's elfin bob,bob,bob,NO,Verified unchanged
+N090,ENTER,money,money,money,NO,Verified unchanged
+N091,ENTER,Yet another player,player,player,NO,Verified unchanged
+N099,ENTER,"our favorite sustainable brands, Allbirds",brand,brand,NO,Verified unchanged
+N100,ENTER,QB Baker Mayfield,mayfield,qb,YES,Appositive CN descriptor + proper name
+N113,ENTER,Evaporation,evaporation,evaporation,NO,Verified unchanged
+N115,ENTER,divorce,divorce,divorce,NO,Verified unchanged
+N119,ENTER,A new breakfast sandwich,sandwich,sandwich,NO,Verified unchanged
+N120,ENTER,AI,ai,ai,NO,Verified unchanged
+N121,ENTER,the American healthcare system,system,system,NO,Verified unchanged
+N123,ENTER,rock,rock,rock,NO,Verified unchanged
+N127,ENTER,a new term for a relationship,term,term,NO,Verified unchanged
+N130,ENTER,Metallic underwear,underwear,underwear,NO,Verified unchanged
+N132,ENTER,debate about free speech,debate,debate,NO,Verified unchanged
+N141,ENTER,A game-changing product,product,product,NO,Verified unchanged
+N142,ENTER,the real podcaster,podcaster,podcaster,NO,Verified unchanged
+N143,ENTER,a new shade,shade,shade,NO,Verified unchanged
+N144,ENTER,AI,ai,ai,NO,Verified unchanged
+N145,ENTER,my lower back,back,back,NO,Verified unchanged
+N146,ENTER,Another Frenchman,frenchman,frenchman,NO,Verified unchanged
+N147,ENTER,Self-care,care,care,NO,Verified unchanged
+N148,ENTER,"""mirror skin""",skin,skin,NO,Verified unchanged
+N150,ENTER,another supercomputer called Cortex,cortex,supercomputer,YES,Post-modifying phrase/clause stripped
+N152,ENTER,the queen,queen,queen,NO,Verified unchanged
+N154,ENTER,A new retro game emulator,emulator,emulator,NO,Verified unchanged
+N157,ENTER,ghosting,ghosting,ghosting,NO,Verified unchanged
+N158,ENTER,Vawulence,vawulence,vawulence,NO,Verified unchanged
+N166,ENTER,the scorching Red Carpet Ready,ready,red carpet ready,YES,Multi-word product shade name preserved
+N174,ENTER,Cold-plunging,plunging,plunging,NO,Verified unchanged
+N176,ENTER,One of the most luxurious Mother's Day gifts,one,one,NO,Verified unchanged
+N178,ENTER,a lip reader,reader,reader,NO,Verified unchanged
+N181,ENTER,The OG,og,og,NO,Verified unchanged
+N182,ENTER,Square,square,square,NO,Verified unchanged
+N184,ENTER,"Vance's wife, Usha Vance",wife,wife,NO,Verified unchanged
+N188,ENTER,The second guest,guest,guest,NO,Verified unchanged
+N193,ENTER,A new free agent,agent,agent,NO,Verified unchanged
+N194,ENTER,Spooky season,season,season,NO,Verified unchanged
+N198,ENTER,body roundness index (BRI),bri,index,YES,Parenthetical gloss/price/acronym stripped
+N203,ENTER,gift-giving,giving,giving,NO,Verified unchanged
+N206,ENTER,A new Hollywood heartthrob,heartthrob,heartthrob,NO,Verified unchanged
+N207,ENTER,2024's It girl,girl,girl,NO,Verified unchanged
+N217,ENTER,a floating feline,feline,feline,NO,Verified unchanged
+N218,ENTER,Retail,retail,retail,NO,Verified unchanged
+N222,ENTER,the third player,player,player,NO,Verified unchanged
+N223,ENTER,a surprise name – Olympic fencer Vivian Kong,kong,name,YES,Appositive CN descriptor + proper name (dash)
+N226,ENTER,Trump's family,family,family,NO,Verified unchanged
+N228,ENTER,a modern flair,flair,flair,NO,Verified unchanged
+N234,ENTER,the dramaaaaaaa triangle,triangle,triangle,NO,Verified unchanged
+N235,ENTER,a new player,player,player,NO,Verified unchanged
+N237,ENTER,The Mini Labubu,labubu,labubu,NO,Verified unchanged
+N243,ENTER,this tape,tape,tape,NO,Verified unchanged
+N244,ENTER,AI,ai,ai,NO,Verified unchanged
+N246,ENTER,A New Status Water Bottle,bottle,bottle,NO,Verified unchanged
+N250,ENTER,A new lip product,product,product,NO,Verified unchanged
+N251,ENTER,hiking-core,core,core,NO,Verified unchanged
+N253,ENTER,one of the most talked-about female golfers in the world,one,one,NO,Verified unchanged
+N256,ENTER,AI,ai,ai,NO,Verified unchanged
+N257,ENTER,a ray of self-awareness,ray,ray,NO,Verified unchanged
+N258,ENTER,The healthcare sector,sector,sector,NO,Verified unchanged
+N262,ENTER,a new accessory,accessory,accessory,NO,Verified unchanged
+N269,ENTER,A mushroom flatbread ($10),10,flatbread,YES,Parenthetical gloss/price/acronym stripped
+N272,ENTER,A new power couple,couple,couple,NO,Verified unchanged
+N273,ENTER,new reaction video,video,video,NO,Verified unchanged
+N280,ENTER,fall,fall,fall,NO,Verified unchanged
+N281,ENTER,"A new, wildly unsettling birth sequence",new,sequence,YES,Pre-modifying comma preserved before head
+N282,ENTER,a new precipitation-covered contest,contest,contest,NO,Verified unchanged
+N283,ENTER,Conviction,conviction,conviction,NO,Verified unchanged
+N285,ENTER,"music industry vet, Nicki Minaj",vet,vet,NO,Verified unchanged
+N290,ENTER,AI,ai,ai,NO,Verified unchanged
+N291,ENTER,another rejuvenating-concoction-based body horror,horror,horror,NO,Verified unchanged
+N294,ENTER,Another creator campus,campus,campus,NO,Verified unchanged
+N297,ENTER,Winter,winter,winter,NO,Verified unchanged
+V0003,ENTER,the virus,virus,virus,NO,Verified unchanged
+V0004,ENTER,A Real Good Gigabit NBN Deal,deal,deal,NO,Verified unchanged
+V0006,ENTER,Some fans,fan,fan,NO,Verified unchanged
+V0010,ENTER,baby Seven,seven,baby,YES,Appositive CN descriptor + proper name
+V0011,ENTER,astral twin stigmata,stigmata,stigmata,NO,Verified unchanged
+V0012,ENTER,brands like Lululemon,lululemon,brand,YES,Post-modifying PP (like) stripped
+V0014,ENTER,conservative commentator Candace Owens,owen,commentator,YES,Appositive CN descriptor + proper name
+V0021,ENTER,Zelda fans,fan,fan,NO,Verified unchanged
+V0026,ENTER,The Ladies of Salt Lake City,lady,lady,NO,Verified unchanged
+V0029,ENTER,massive panic attacks,attack,attack,NO,Verified unchanged
+V0030,ENTER,Journalist Charles Preston,preston,journalist,YES,Appositive CN descriptor + proper name
+V0031,ENTER,a new celebrity duo,duo,duo,NO,Verified unchanged
+V0034,ENTER,servicers,servicer,servicer,NO,Verified unchanged
+V0036,ENTER,The preeminent riffstress,riffstress,riffstress,NO,Verified unchanged
+V0042,ENTER,Fans of Korean pop,fan,fan,NO,Verified unchanged
+V0055,ENTER,world tennis No.1 Novak Djokovic,djokovic,no. 1,YES,Appositive CN descriptor + proper name
+V0056,ENTER,Leg Warmers,warmer,warmer,NO,Verified unchanged
+V0059,ENTER,the Keeping Up With the Kardashians alum,up,alum,YES,Pre-modifying title preposition preserved before head
+V0062,ENTER,the 1988 film's Broadway show and the footwear store,store,show,YES,Coordinate CN normalised to first head
+V0063,ENTER,The stars of Dune,star,star,NO,Verified unchanged
+V0067,ENTER,the Poosh founder herself,herself,founder,YES,Reflexive intensifier stripped
+V0068,ENTER,the RBNZ and Labour government,government,government,NO,Verified unchanged
+V0070,ENTER,no Skidmarks Mcgees,mcgee,mcgee,NO,Verified unchanged
+V0073,ENTER,The 2000s,2000,2000s,YES,Decade plural form preserved (2000s)
+V0075,ENTER,the word vaxication,vaxication,word,YES,Metalinguistic head noun (word/term)
+V0076,ENTER,"conspiracy theorists, particularly from QAnon",theorist,theorist,NO,Verified unchanged
+V0082,ENTER,Two of the musicians Ye spoke about during his Drink Champs interview,two,two,NO,Verified unchanged
+V0084,ENTER,Self-help guru and former presidential candidate Marianne Williamson,williamson,guru,YES,Appositive CN descriptor + proper name (first coordinate head)
+V0089,ENTER,another one of J.Lo's exes,one,one,NO,Verified unchanged
+V0091,ENTER,the pop-star,star,star,NO,Verified unchanged
+V0094,ENTER,The Kenny Heisman talk,talk,talk,NO,Verified unchanged
+V0098,ENTER,matinee that followed barely 12 hours later,matinee,matinee,NO,Verified unchanged
+V0101,ENTER,a man with a name one might think would cause him to just go ahead and take a pass on all natalism discussions,man,man,NO,Verified unchanged
+V0102,ENTER,a different platform,platform,platform,NO,Verified unchanged
+V0104,ENTER,kids' tool benches designed for pretend play,designed,bench,YES,Post-modifying participial clause stripped
+V0107,ENTER,nepo babies,baby,baby,NO,Verified unchanged
+V0108,ENTER,The sarcastic moms,mom,mom,NO,Verified unchanged
+V0111,ENTER,the Phoenix Suns star,star,star,NO,Verified unchanged
+V0112,ENTER,Maren's husband Ryan Hurd,hurd,husband,YES,Appositive CN descriptor + proper name
+V0115,ENTER,The concept of dating,concept,concept,NO,Verified unchanged
+V0116,ENTER,talks of bodybuilding,talk,talk,NO,Verified unchanged
+V0117,ENTER,a popular social media influencer,influencer,influencer,NO,Verified unchanged
+V0118,ENTER,People's diet and those with comorbidities,those,diet,YES,Coordinate CN normalised to first head
+V0122,ENTER,many fans,fan,fan,NO,Verified unchanged
+V0123,ENTER,The family of Gina Gray,family,family,NO,Verified unchanged
+V0126,ENTER,two of the most influential people to ever use the platform,two,two,NO,Verified unchanged
+V0133,ENTER,the mom of one,mom,mom,NO,Verified unchanged
+V0137,ENTER,an entirely new market distraction,distraction,distraction,NO,Verified unchanged
+V0138,ENTER,one of Dean's Georgia teammates,one,one,NO,Verified unchanged
+V0140,ENTER,two new favorites,favorite,favorite,NO,Verified unchanged
+V0141,ENTER,House of the Dragon's Lannister Twins,house,twin,YES,Pre-modifying title preposition preserved before head
+V0143,ENTER,Scent,scent,scent,NO,Verified unchanged
+V0145,ENTER,another larger-than-life crypto personality,personality,personality,NO,Verified unchanged
+V0146,ENTER,the cooler winter months,month,month,NO,Verified unchanged
+V0148,ENTER,the unitard,unitard,unitard,NO,Verified unchanged
+V0149,ENTER,the question of alkaline versus acidic foods,question,question,NO,Verified unchanged
+V0150,ENTER,"Weed, cocaine, and champagne",weed,weed,NO,Verified unchanged
+V0151,ENTER,churro trucks,truck,truck,NO,Verified unchanged
+V0154,ENTER,"Morris's husband, Ryan Hurd",husband,husband,NO,Verified unchanged
+V0155,ENTER,10s,10s,10,YES,Numeral-noun plural lemmatised (10s -> 10)
+V0157,ENTER,their defense,defense,defense,NO,Verified unchanged
+V0160,ENTER,the Kardashians star,star,star,NO,Verified unchanged
+V0162,ENTER,peplums,peplum,peplum,NO,Verified unchanged
+V0163,ENTER,"her longtime stylist, Jessica Paster",stylist,stylist,NO,Verified unchanged
+V0165,ENTER,Coach Outlet's heart cherry handbags and jewelry,jewelry,handbag,YES,Coordinate CN normalised to first head
+V0166,ENTER,conversations of soreness versus possible injuries,conversation,conversation,NO,Verified unchanged
+V0167,ENTER,university,university,university,NO,Verified unchanged
+V0170,ENTER,peptide-rich lip products,product,product,NO,Verified unchanged
+V0173,ENTER,"the government, the US government",government,government,NO,Verified unchanged
+V0176,ENTER,my dry skin,skin,skin,NO,Verified unchanged
+V0177,ENTER,meme stocks,stock,stock,NO,Verified unchanged
+V0181,ENTER,a cream touted as the one that works,one,cream,YES,Post-modifying participial/relative clause stripped
+V0188,ENTER,Body positivity,positivity,positivity,NO,Verified unchanged
+V0189,ENTER,advanced artificial intelligence—and data monetization schemes,scheme,intelligence,YES,Coordinate CN normalised to first head
+V0190,ENTER,the bride herself,herself,bride,YES,Reflexive intensifier stripped
+V0194,ENTER,a largely new host of contenders,host,host,NO,Verified unchanged
+V0197,ENTER,fellow celebrities,celebrity,celebrity,NO,Verified unchanged
+V0198,ENTER,Festive holiday glassware,glassware,glassware,NO,Verified unchanged
+V0199,ENTER,Disney Adults,adult,adult,NO,Verified unchanged
+V0200,ENTER,the console gamers,gamer,gamer,NO,Verified unchanged
+V0201,ENTER,a handful of early standouts,handful,handful,NO,Verified unchanged
+V0202,ENTER,Color block styles,style,style,NO,Verified unchanged
+V0204,ENTER,Longoria friends Eric Winter and Roselyn Sanchez,sanchez,friend,YES,Appositive CN descriptor + proper name
+V0205,ENTER,"tired eyes, headaches, migraines, or insomnia",eye,eye,NO,Verified unchanged
+V0206,ENTER,"esteemed Draymond Green flip-flopper, Colin Cowherd",flopper,flip-flopper,YES,Hyphenated compound head preserved (flip-flopper)
+V0209,ENTER,six new surprise songs,song,song,NO,Verified unchanged
+V0212,ENTER,a third party,party,party,NO,Verified unchanged
+V0214,ENTER,full-bore skepticism of Isaacson's “great man” approach to his subject,skepticism,skepticism,NO,Verified unchanged
+V0216,ENTER,critics of Brittany Mahomes,critics,critic,YES,Morphological plural lemmatisation fixed (critics -> critic)
+V0218,ENTER,AI ASSISTANTS,assistant,assistant,NO,Verified unchanged
+V0220,ENTER,"A curious USA concert photographer, Tim Castleman",photographer,photographer,NO,Verified unchanged
+V0222,ENTER,Opposition Leader Peter Dutton,dutton,leader,YES,Appositive CN descriptor + proper name
+V0223,ENTER,Luxury,luxury,luxury,NO,Verified unchanged
+V0227,ENTER,millennials,millennial,millennial,NO,Verified unchanged
+V0230,ENTER,artificial intelligence,intelligence,intelligence,NO,Verified unchanged
+V0231,ENTER,The popular water-splashing commercials,commercial,commercial,NO,Verified unchanged
+V0235,ENTER,other brands like Roborock and Eufy,eufy,brand,YES,Post-modifying PP (like) stripped
+V0236,ENTER,"The lifestyle retailer and boomer's beloved brand of choice, Tommy Bahama",brand,retailer,YES,Coordinate CN normalised to first head
+V0237,ENTER,Web three,three,web,YES,Post-nominal numeral modifier stripped (Web three -> web)
+V0239,ENTER,Mini LEDs,led,led,NO,Verified unchanged
+V0240,ENTER,more serious movies,movy,movie,YES,Morphological plural lemmatisation fixed (movies -> movie)
+V0242,ENTER,his mom,mom,mom,NO,Verified unchanged
+V0243,ENTER,another documentary about a female icon,documentary,documentary,NO,Verified unchanged
+V0246,ENTER,Wide-Legged Looks,look,look,NO,Verified unchanged
+V0252,ENTER,South Korean company Samsung,samsung,company,YES,Appositive CN descriptor + proper name
+V0256,ENTER,Another streaming service,service,service,NO,Verified unchanged
+V0257,ENTER,"Another company that provides a great indicator of spending activity for housing, whether new homes or renovation activity",company,company,NO,Verified unchanged
+V0258,ENTER,AI ASSISTANTS,assistant,assistant,NO,Verified unchanged
+V0259,ENTER,Governors,governor,governor,NO,Verified unchanged
+V0261,ENTER,the dirty South,south,south,NO,Verified unchanged
+V0264,ENTER,The sword that will be used to lop the One Ring off of Sauron's grubby little hand one day,sword,sword,NO,Verified unchanged
+V0266,ENTER,Charm necklaces,necklace,necklace,NO,Verified unchanged
+V0268,ENTER,wedding talks,talk,talk,NO,Verified unchanged
+V0274,ENTER,the Texas Chainsaw remake,remake,remake,NO,Verified unchanged
+V0276,ENTER,the word brat,brat,word,YES,Metalinguistic head noun (word/term)
+V0277,ENTER,New martinis,martinis,martini,YES,Morphological plural lemmatisation fixed (martinis -> martini)
+V0278,ENTER,Troops captain Owen Van Steensel,steensel,captain,YES,Appositive CN descriptor + proper name
+V0279,ENTER,the retailer,retailer,retailer,NO,Verified unchanged
+V0282,ENTER,Our favorite genre queen,queen,queen,NO,Verified unchanged
+V0283,ENTER,users who claimed to work at McDonald's,user,user,NO,Verified unchanged
+V0285,ENTER,New Jersey Gov. Phil Murphy,murphy,governor,YES,Appositive CN descriptor + proper name (abbrev. expanded)
+V0288,ENTER,an A-list double date,date,date,NO,Verified unchanged
+V0290,ENTER,anonymous sources,source,source,NO,Verified unchanged
+V0291,ENTER,Mama Kelce herself,herself,mama,YES,Reflexive intensifier stripped + appositive CN head
+V0292,ENTER,the zillennials,zillennial,zillennial,NO,Verified unchanged
+V0296,ENTER,a major character who's been lurking just out of sight in the MCU all along,character,character,NO,Verified unchanged
+V0300,ENTER,the foodiest candidate,candidate,candidate,NO,Verified unchanged
+V0303,ENTER,TikTok's cortisol cocktails,cocktail,cocktail,NO,Verified unchanged
+V0309,ENTER,two new sports items,item,item,NO,Verified unchanged
+V0311,ENTER,scarves,scarve,scarf,YES,Morphological plural lemmatisation fixed (scarves -> scarf)
+V0314,ENTER,Baggy jeans,jean,jean,NO,Verified unchanged
+V0315,ENTER,memes and funny pictures and videos,video,meme,YES,Coordinate CN normalised to first head
+V0316,ENTER,another Martin project,project,project,NO,Verified unchanged
+V0317,ENTER,DST,dst,dst,NO,Verified unchanged
+V0318,ENTER,United sharpshooter Chris Goulding,goulding,sharpshooter,YES,Appositive CN descriptor + proper name
+V0319,ENTER,the team,team,team,NO,Verified unchanged
+V0322,ENTER,some delays and misfortune,misfortune,delay,YES,Coordinate CN normalised to first head
+V0323,ENTER,The canvas or worker jacket,jacket,jacket,NO,Verified unchanged
+V0325,ENTER,the real Warrington Wolves,wolve,wolf,YES,Morphological plural lemmatisation fixed (Wolves -> wolf)
+V0326,ENTER,"Recording studios, producers, engineers, promoters, managers, agents, grant organizations, funding mechanisms and more record labels",studio,studio,NO,Verified unchanged
+V0327,ENTER,date caramel,caramel,caramel,NO,Verified unchanged
+V0328,ENTER,The most versatile pants,pant,pant,NO,Verified unchanged
+V0330,ENTER,the man he allegedly shot,shot,man,YES,Post-modifying zero relative clause stripped
+V0333,ENTER,"their main competitor, Olipop",competitor,competitor,NO,Verified unchanged
+V0335,ENTER,Another improvement,improvement,improvement,NO,Verified unchanged
+V0338,ENTER,Hailey's representative,representative,representative,NO,Verified unchanged
+V0344,ENTER,artists,artist,artist,NO,Verified unchanged
+V0345,ENTER,climate,climate,climate,NO,Verified unchanged
+V0347,ENTER,Flowy pants,pant,pant,NO,Verified unchanged
+V0348,ENTER,warmer weather,weather,weather,NO,Verified unchanged
+V0352,ENTER,Creativity,creativity,creativity,NO,Verified unchanged
+V0353,ENTER,Cozzy livs,liv,cozzy livs,YES,Fixed slang expression preserved (cozzy livs)
+V0356,ENTER,the Aussies,aussy,aussie,YES,Morphological plural lemmatisation fixed (Aussies -> aussie)
+V0362,ENTER,AI,ai,ai,NO,Verified unchanged
+V0363,ENTER,"my ever-inspiring role model, Dr. Zainab Bagudu Shinkafi",model,model,NO,Verified unchanged
+V0366,ENTER,Kardashian kids,kid,kid,NO,Verified unchanged
+V0370,ENTER,handbags,handbag,handbag,NO,Verified unchanged
+V0373,ENTER,the Muga silk saree,saree,saree,NO,Verified unchanged
+V0374,ENTER,stablecoins,stablecoin,stablecoin,NO,Verified unchanged
+V0378,ENTER,the Carter girls,girl,girl,NO,Verified unchanged
+V0383,ENTER,a new low price,price,price,NO,Verified unchanged
+V0385,ENTER,the ghost of Jeffrey Epstein,ghost,ghost,NO,Verified unchanged
+V0386,ENTER,AI,ai,ai,NO,Verified unchanged
+V0387,ENTER,Twin,twin,twin,NO,Verified unchanged
+V0390,ENTER,the pandemic,pandemic,pandemic,NO,Verified unchanged
+V0391,ENTER,the subject of sons and their social conditioning,subject,subject,NO,Verified unchanged
+V0393,ENTER,romance,romance,romance,NO,Verified unchanged
+V0394,ENTER,boys,boy,boy,NO,Verified unchanged
+V0395,ENTER,"Chalamet's ex-girlfriend, Eiza Gonzalez",girlfriend,girlfriend,NO,Verified unchanged
+V0400,ENTER,tariffs,tariff,tariff,NO,Verified unchanged
+V0405,ENTER,Bajan-American soca artist DJ Cheem,cheem,artist,YES,Appositive CN descriptor + proper name
+V0407,ENTER,much of the simultaneously angular and aerodynamic swoops,much,much,NO,Verified unchanged
+V0408,ENTER,AI,ai,ai,NO,Verified unchanged
+V0410,ENTER,AI bots,bot,bot,NO,Verified unchanged
+V0411,ENTER,Federal Reserve Vice Chair for Supervision Michelle Bowman,chair,chair,NO,Verified unchanged
+V0412,ENTER,native code execution (NCE),nce,execution,YES,Parenthetical gloss/price/acronym stripped
+V0413,ENTER,fatherhood,fatherhood,fatherhood,NO,Verified unchanged
+V0416,ENTER,Labubu-mania,mania,mania,NO,Verified unchanged
+V0417,ENTER,The thinking man's stretchy jeans,jean,jean,NO,Verified unchanged
+V0418,ENTER,the sneakerina,sneakerina,sneakerina,NO,Verified unchanged
+V0419,ENTER,Media personality Lolo1,lolo1,personality,YES,Appositive CN descriptor + proper name
+V0423,ENTER,skinny jeans,jean,jean,NO,Verified unchanged
+V0424,ENTER,"fame's cousin, virality",cousin,cousin,NO,Verified unchanged
+V0427,ENTER,the country's labour system,system,system,NO,Verified unchanged
+V0428,ENTER,bakery influencers and artisanal pies,pie,influencer,YES,Coordinate CN normalised to first head
+V0429,ENTER,GP pharmacists,pharmacist,pharmacist,NO,Verified unchanged
+V0432,ENTER,a new dialect,dialect,dialect,NO,Verified unchanged
+V0433,ENTER,a new adaptation of The Dark Tower,adaptation,adaptation,NO,Verified unchanged
+V0439,ENTER,Tech,tech,tech,NO,Verified unchanged
+V0440,ENTER,feminism,feminism,feminism,NO,Verified unchanged
+V0441,ENTER,"Mancini's younger, more hyped teammate, Tom Willander",younger,teammate,YES,Pre-modifying comma + appositive proper name
+V0442,ENTER,Chinese automaker Xiaomi,xiaomi,automaker,YES,Appositive CN descriptor + proper name
+V0443,ENTER,this Zombies Dark Ops,ops,ops,NO,Verified unchanged
+V0444,ENTER,"one-syllable names including Quill, Queen and the old-fashioned nickname Queenie",quill,name,YES,Post-modifying PP (including) stripped
+V0447,ENTER,technology,technology,technology,NO,Verified unchanged
+V0448,ENTER,Nitazenes,nitazene,nitazene,NO,Verified unchanged
+V0451,ENTER,more bigwigs,bigwig,bigwig,NO,Verified unchanged
+V0455,ENTER,the platform's CEO,ceo,ceo,NO,Verified unchanged
+V0457,ENTER,Generative AI,ai,ai,NO,Verified unchanged
+V0460,ENTER,the movie's account on X,account,account,NO,Verified unchanged
+V0467,ENTER,Grammar police,police,police,NO,Verified unchanged
+V0469,ENTER,Another potential Kyler Murray suitor,suitor,suitor,NO,Verified unchanged
+V0470,ENTER,Some content creators and celebrities,celebrity,creator,YES,Coordinate CN normalised to first head
+V0475,ENTER,hybrid sew-in braids,sew,braid,YES,Hyphenated pre-modifier preserved before head
+V0477,ENTER,marketing and production costs,cost,cost,NO,Verified unchanged
+V0478,ENTER,AI and agentic systems,system,ai,YES,Coordinate CN normalised to first head
+V0483,ENTER,platforms like Twitter and Facebook,facebook,platform,YES,Post-modifying PP (like) stripped
+V0485,ENTER,generative AI,ai,ai,NO,Verified unchanged
+V0488,ENTER,The Brogres,brogre,brogre,NO,Verified unchanged
+V0489,ENTER,Tom Cruise's name,name,name,NO,Verified unchanged
+V0491,ENTER,mixed reality (MR) and extended reality (XR),xr,reality,YES,Parenthetical gloss/price/acronym stripped
+V0494,ENTER,Climate adaptation,adaptation,adaptation,NO,Verified unchanged
+V0496,ENTER,a new suitor,suitor,suitor,NO,Verified unchanged
+V0498,ENTER,a more affordable version,version,version,NO,Verified unchanged
+V0499,ENTER,a new player,player,player,NO,Verified unchanged
+V0503,ENTER,Loud acting,acting,acting,NO,Verified unchanged
+V0505,ENTER,a different take on the classic French manicure,take,take,NO,Verified unchanged
+V0507,ENTER,ironing,ironing,ironing,NO,Verified unchanged
+V0509,ENTER,Vice President Kamala Harris,harris,president,YES,Appositive CN descriptor + proper name
+V0511,ENTER,AI,ai,ai,NO,Verified unchanged
+V0512,ENTER,autumn,autumn,autumn,NO,Verified unchanged
+V0518,ENTER,ReBAC,rebac,rebac,NO,Verified unchanged
+V0521,ENTER,the term beach reads,read,term,YES,Metalinguistic head noun (word/term)
+V0534,ENTER,the specter of Black Mirror,specter,specter,NO,Verified unchanged
+V0535,ENTER,No. 16,16,no. 16,YES,Jersey-number expression preserved (no. 16)
+V0536,ENTER,inflation,inflation,inflation,NO,Verified unchanged
+V0539,ENTER,Friction,friction,friction,NO,Verified unchanged
+V0549,ENTER,sensual foreplay,foreplay,foreplay,NO,Verified unchanged
+V0552,ENTER,An Australian cop,cop,cop,NO,Verified unchanged
+V0553,ENTER,layering,layering,layering,NO,Verified unchanged
+V0556,ENTER,Emotional maturity,maturity,maturity,NO,Verified unchanged
+V0560,ENTER,the streaming granddaddy,granddaddy,granddaddy,NO,Verified unchanged
+V0562,ENTER,no anti-aging ingredient,ingredient,ingredient,NO,Verified unchanged
+V0565,ENTER,another iconic Lone Star-born beer name,name,name,NO,Verified unchanged
+V0566,ENTER,A frisson,frisson,frisson,NO,Verified unchanged
+V0569,ENTER,Madonna's daughter,daughter,daughter,NO,Verified unchanged
+V0571,ENTER,the Queen Diva herself Big Freedia,freedia,diva,YES,Appositive CN descriptor + proper name (reflexive stripped)
+V0576,ENTER,this free Amazon Prime Video trial,trial,trial,NO,Verified unchanged
+V0577,ENTER,Serious Actor Will Ferrell,ferrell,actor,YES,Appositive CN descriptor + proper name
+V0581,ENTER,mysterious fireball conjuring,conjuring,conjuring,NO,Verified unchanged
+V0583,ENTER,his ego,ego,ego,NO,Verified unchanged
+V0587,ENTER,sweater weather,weather,weather,NO,Verified unchanged
+V0592,ENTER,my favourite word in the world,word,word,NO,Verified unchanged
+V0596,ENTER,Another lion,lion,lion,NO,Verified unchanged
+V0597,ENTER,visual storytelling,storytelling,storytelling,NO,Verified unchanged
+V0598,ENTER,MLS side FC Cincinnati,cincinnati,side,YES,Appositive CN descriptor + proper name
+V0605,ENTER,ADAS,ada,adas,YES,Acronym preserved (ADAS -> adas)
+V0606,ENTER,Bhabhi number two,two,bhabhi,YES,Post-nominal numeral modifier stripped
+V0608,ENTER,A Traditional Solution,solution,solution,NO,Verified unchanged
+V0610,ENTER,the math of NRR,math,math,NO,Verified unchanged
+V0611,ENTER,chia seed gel,gel,gel,NO,Verified unchanged
+V0612,ENTER,the Mahomes name,name,name,NO,Verified unchanged
+V0613,ENTER,Back pain,pain,pain,NO,Verified unchanged
+V0614,ENTER,the new wave of generative technology,wave,wave,NO,Verified unchanged
+V0621,ENTER,capitalism,capitalism,capitalism,NO,Verified unchanged
+V0625,ENTER,cancer,cancer,cancer,NO,Verified unchanged
+V0626,ENTER,a new women,woman,woman,NO,Verified unchanged
+V0629,ENTER,a new molecule,molecule,molecule,NO,Verified unchanged
+V0631,ENTER,on-line,line,online,YES,Hyphenated spelling normalised (on-line -> online)
+V0633,ENTER,"her father, late Jamaican artist and religious leader, Mallica Kapo Reynolds",father,father,NO,Verified unchanged
+V0636,ENTER,"the term 'last hired, first hired'",hired,term,YES,Metalinguistic head noun (word/term)
+V0637,ENTER,hormone fluctuation due to the menstrual cycle,due,fluctuation,YES,Post-modifying PP (due to) stripped
+V0639,ENTER,Another Member of the Soft-Swinging Scandal,member,member,NO,Verified unchanged
+V0641,ENTER,Cunniligus,cunniligus,cunniligus,NO,Verified unchanged
+V0642,ENTER,Trump's commission,commission,commission,NO,Verified unchanged
+V0643,ENTER,the hog farmer,farmer,farmer,NO,Verified unchanged
+V0649,ENTER,Mercury retrograde in Leo,retrograde,retrograde,NO,Verified unchanged
+V0651,ENTER,food or coffee,coffee,food,YES,Coordinate CN normalised to first head
+V0652,ENTER,puberty,puberty,puberty,NO,Verified unchanged
+V0657,ENTER,the game's logo,logo,logo,NO,Verified unchanged
+V0662,ENTER,USC's loss to Illinois,loss,loss,NO,Verified unchanged
+V0665,ENTER,Utah's success,success,success,NO,Verified unchanged
+V0672,ENTER,cancer,cancer,cancer,NO,Verified unchanged
+V0673,ENTER,The childless dog ladies,lady,lady,NO,Verified unchanged
+V0676,ENTER,masks,mask,mask,NO,Verified unchanged
+V0679,ENTER,berry and mauve tones,tone,tone,NO,Verified unchanged
+V0682,ENTER,sharks,shark,shark,NO,Verified unchanged
+V0686,ENTER,a sprinkling of crinkling,sprinkling,sprinkling,NO,Verified unchanged
+V0689,ENTER,the budget and timeline,timeline,budget,YES,Coordinate CN normalised to first head
+V0691,ENTER,the potentially exciting initial findings of DESI,finding,finding,NO,Verified unchanged
+V0693,ENTER,a new love interest,interest,interest,NO,Verified unchanged
+V0695,ENTER,this musical movie,movie,movie,NO,Verified unchanged
+V0697,ENTER,braless looks,look,look,NO,Verified unchanged
+V0698,ENTER,a less likely “Love Is Blind” contestant,contestant,contestant,NO,Verified unchanged
+V0699,ENTER,the Wednesday star,star,star,NO,Verified unchanged
+V0701,ENTER,Collaborations,collaboration,collaboration,NO,Verified unchanged
+V0703,ENTER,"Miserable, jealous white women",miserable,woman,YES,Pre-modifying comma preserved before head
+V0706,ENTER,babies,baby,baby,NO,Verified unchanged
+V0712,ENTER,"Drake, Baby Yoda, and Simpsons memes",drake,meme,YES,Pre-modifying coordinate list preserved before head
+V0719,ENTER,"relaxed, yet refined, trousers",relaxed,trouser,YES,Pre-modifying commas preserved before head
+V0720,ENTER,the Irish flag,flag,flag,NO,Verified unchanged
+V0722,ENTER,More Republicans,republican,republican,NO,Verified unchanged
+V0723,ENTER,politics,politics,politics,NO,Verified unchanged
+V0724,ENTER,illiquid assets (alternative investments),investment,asset,YES,Parenthetical gloss/price/acronym stripped
+V0725,ENTER,long-shot scenarios like those from 2017,those,scenario,YES,Post-modifying PP (like) stripped
+V0729,ENTER,the guy who alters Irish social club acceptance letters,guy,guy,NO,Verified unchanged
+V0730,ENTER,women,woman,woman,NO,Verified unchanged
+V0731,ENTER,National Rifle Association talking points,point,point,NO,Verified unchanged
+V0735,ENTER,Twitter maven Dionne Warwick,warwick,maven,YES,Appositive CN descriptor + proper name
+V0737,ENTER,the colder months,month,month,NO,Verified unchanged
+V0744,ENTER,Another streaming service,service,service,NO,Verified unchanged
+V0758,ENTER,Fantasy managers,manager,manager,NO,Verified unchanged
+V0759,ENTER,their stars,star,star,NO,Verified unchanged
+V0765,ENTER,CEO's and CFO's,s,ceo,YES,Coordinate CN normalised to first head + apostrophe plural fixed
+V0772,ENTER,amla,amla,amla,NO,Verified unchanged
+V0773,ENTER,Prime Minister Anthony Albanese,albanese,minister,YES,Appositive CN descriptor + proper name
+V0775,ENTER,famous Jewish voices,voice,voice,NO,Verified unchanged
+V0777,ENTER,someone's toenails,toenail,toenail,NO,Verified unchanged
+V0780,ENTER,Oscar-winning guest stars Marion Cotillard and Jeremy Irons,iron,star,YES,Appositive CN descriptor + proper name
+V0781,ENTER,the EFL clubs,club,club,NO,Verified unchanged
+V0782,ENTER,the imposter-syndrome voices,voice,voice,NO,Verified unchanged
+V0783,ENTER,potato-based desserts,dessert,dessert,NO,Verified unchanged
+V0787,ENTER,any remaining survivors,survivor,survivor,NO,Verified unchanged
+V0788,ENTER,migraines,migraine,migraine,NO,Verified unchanged
+V0791,ENTER,the telecoms,telecom,telecom,NO,Verified unchanged
+V0797,ENTER,The latest celebrity skin treatment,treatment,treatment,NO,Verified unchanged
+V0798,ENTER,"trends like “medusa braids,” french pins, and '90s chunky headbands",braid,trend,YES,Post-modifying PP (like) stripped
+V0800,ENTER,Eventual pricing tiers,tier,tier,NO,Verified unchanged
+V0805,ENTER,mom tales,tale,tale,NO,Verified unchanged
+V0806,ENTER,our voice,voice,voice,NO,Verified unchanged
+V0812,ENTER,The top 10 slang terms,term,term,NO,Verified unchanged
+V0813,ENTER,AI,ai,ai,NO,Verified unchanged
+V0814,ENTER,anime,anime,anime,NO,Verified unchanged
+V0815,ENTER,talk of a musical,talk,talk,NO,Verified unchanged
+V0816,ENTER,Pre-fall,fall,fall,NO,Verified unchanged
+V0817,ENTER,a new class of kids with famous parents,class,class,NO,Verified unchanged
+V0819,ENTER,revenue sharing,sharing,sharing,NO,Verified unchanged
+V0820,ENTER,"Younger players like Devin Booker, Payton Pritchard, Malik Beasley, and Tyrese Haliburton",booker,player,YES,Post-modifying PP (like) stripped
+V0823,ENTER,any new contender,contender,contender,NO,Verified unchanged
+V0824,ENTER,Stablecoin,stablecoin,stablecoin,NO,Verified unchanged
+V0827,ENTER,sports pundit Ariel Helwani,helwani,pundit,YES,Appositive CN descriptor + proper name
+V0830,ENTER,coffee badging,badging,badging,NO,Verified unchanged
+V0832,ENTER,AI Agents,agent,agent,NO,Verified unchanged
+V0835,ENTER,A religious coalition such as this,this,coalition,YES,Post-modifying PP (such as) stripped
+V0836,ENTER,new people,person,person,NO,Verified unchanged
+V0841,ENTER,the Loose Women ladies,lady,lady,NO,Verified unchanged
+V0842,ENTER,sleep-inducing snacks,snack,snack,NO,Verified unchanged
+V0843,ENTER,The Biden campaign,campaign,campaign,NO,Verified unchanged
+V0845,ENTER,billionaires,billionaire,billionaire,NO,Verified unchanged
+V0848,ENTER,"his ex, Jennifer Grey",ex,ex,NO,Verified unchanged
+V0851,ENTER,the legendary comedian,comedian,comedian,NO,Verified unchanged
+V0852,ENTER,the model,model,model,NO,Verified unchanged
+V0853,ENTER,the Keeping Up with the Kardashians star,up,star,YES,Pre-modifying title preposition preserved before head
+V0854,ENTER,"none other than the controversial influencer, Trisha Paytas",influencer,influencer,NO,Verified unchanged
+V0856,ENTER,legendary singer Dionne Warwick,warwick,singer,YES,Appositive CN descriptor + proper name
+V0861,LEAVE,ice cream,cream,cream,NO,Verified unchanged
+V0862,LEAVE,Romance that requires patience and persistence,romance,romance,NO,Verified unchanged
+V0863,LEAVE,Dosa,dosa,dosa,NO,Verified unchanged
+V0865,LEAVE,archaic rules,rule,rule,NO,Verified unchanged
+V0866,LEAVE,Hygiene,hygiene,hygiene,NO,Verified unchanged
+V0868,LEAVE,Pani and the Puri,puri,pani,YES,Coordinate CN normalised to first head
+V0879,LEAVE,Age,age,age,NO,Verified unchanged
+V0881,LEAVE,Coherence,coherence,coherence,NO,Verified unchanged
+V0913,LEAVE,the engine,engine,engine,NO,Verified unchanged
+V0920,LEAVE,focus,focus,focus,NO,Verified unchanged
+V0924,LEAVE,Fashion,fashion,fashion,NO,Verified unchanged
+V0934,LEAVE,the enraged masses,mass,mass,NO,Verified unchanged
+V0935,LEAVE,#HotGirlSummer,hotgirlsummer,hotgirlsummer,NO,Verified unchanged
+V0937,LEAVE,business as usual,usual,business,YES,Post-modifying phrase (as usual) stripped
+V0941,LEAVE,graciousness,graciousness,graciousness,NO,Verified unchanged
+V0944,LEAVE,dysmorphia,dysmorphia,dysmorphia,NO,Verified unchanged
+V0954,LEAVE,diplomacy,diplomacy,diplomacy,NO,Verified unchanged
+V0956,LEAVE,All Japanese and Korean battery makers,maker,maker,NO,Verified unchanged
+V0958,LEAVE,misogyny and patriarchy,patriarchy,misogyny,YES,Coordinate CN normalised to first head
+V0959,LEAVE,Humility,humility,humility,NO,Verified unchanged
+V0962,LEAVE,Self-respect,respect,respect,NO,Verified unchanged
+V0965,LEAVE,Chunky sneakers,sneaker,sneaker,NO,Verified unchanged
+V0966,LEAVE,grace,grace,grace,NO,Verified unchanged
+V0967,LEAVE,Hesitation,hesitation,hesitation,NO,Verified unchanged
+V0968,LEAVE,Hygiene,hygiene,hygiene,NO,Verified unchanged
+V0970,LEAVE,That authenticity,authenticity,authenticity,NO,Verified unchanged
+V0971,LEAVE,"psychology, ethics, and logic",psychology,psychology,NO,Verified unchanged
+V0973,LEAVE,The spirit of gravel,spirit,spirit,NO,Verified unchanged
+V0977,LEAVE,your husband,husband,husband,NO,Verified unchanged
+V0980,LEAVE,Bright colours,colour,colour,NO,Verified unchanged
+V0986,LEAVE,The neck,neck,neck,NO,Verified unchanged
+V0987,LEAVE,Jockey wheels,wheel,wheel,NO,Verified unchanged
+V0989,LEAVE,the dictionary,dictionary,dictionary,NO,Verified unchanged
+V0991,LEAVE,winter,winter,winter,NO,Verified unchanged
+V0992,LEAVE,Free will,will,will,NO,Verified unchanged
+V1002,LEAVE,Abuja girls,girl,girl,NO,Verified unchanged
+V1008,LEAVE,Hygiene,hygiene,hygiene,NO,Verified unchanged
+V1009,LEAVE,Boring pantsuits,pantsuit,pantsuit,NO,Verified unchanged
+V1010,LEAVE,Romance,romance,romance,NO,Verified unchanged
+V1012,LEAVE,Hygiene,hygiene,hygiene,NO,Verified unchanged
+V1014,LEAVE,Auto tune,tune,tune,NO,Verified unchanged
+V1015,LEAVE,Heart attack,attack,attack,NO,Verified unchanged
+V1020,LEAVE,my split ends,end,end,NO,Verified unchanged
+V1021,LEAVE,their friendship,friendship,friendship,NO,Verified unchanged
+V1025,LEAVE,humanity,humanity,humanity,NO,Verified unchanged
+V1027,LEAVE,Mileage,mileage,mileage,NO,Verified unchanged
+V1029,LEAVE,Hygiene,hygiene,hygiene,NO,Verified unchanged
+V1033,LEAVE,Weekends,weekend,weekend,NO,Verified unchanged
+V1126,LEAVE,the teeny-tiny texture bumps on my chin,bump,bump,NO,Verified unchanged
+V1160,LEAVE,your usually bouncy curls,curl,curl,NO,Verified unchanged
+V1182,LEAVE,foodies,foody,foodie,YES,Morphological plural lemmatisation fixed (foodies -> foodie)
+V1195,LEAVE,boring outfits,outfit,outfit,NO,Verified unchanged
+V1222,LEAVE,armchair scientists and smorgasbord scientists,scientist,scientist,NO,Verified unchanged
+V1238,LEAVE,humanity,humanity,humanity,NO,Verified unchanged
+V1243,LEAVE,sense,sense,sense,NO,Verified unchanged
