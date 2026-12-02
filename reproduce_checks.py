@@ -8,9 +8,9 @@ Reads Xi_Cui_Methods_and_Results_Workbook.xlsx and verifies:
   3. One-way distributions (Tables 3-4, Figures 1-3) and verb-form counts
   4. Cross-tabulations (Tables 5-6, Referent x Polarity, Syntax x Referent, T + 0)
   5. Period trends (Figure 5 & Panel F: full, lemma-captured, first-lemma, AI-excluded)
-  6. Regional subsamples and surface attribution (Table 7, noting US is a subset of Non-IN)
-  7. 26-record alternative-coding sensitivity check (Appendix C & Sensitivity sheet)
-  8. Slot productivity controls: full-phrase NFKC, CN-only NFKC, head-lemma,
+  6. Regional subsamples and template-source attribution (Table 7, noting US is a subset of Non-IN)
+  7. 26-record alternative-coding sensitivity check (Appendix C & Sensitivity sheet) + extended LEAVE T/R check
+  8. Slot productivity controls: full-phrase NFKC, CN-only NFKC, head-lemma (verified against Records col. V),
      and 10,000 size-matched random subsamples of ENTER without replacement (n = 84, seed = 2025)
 """
 
@@ -467,20 +467,30 @@ def main() -> int:
         print(f"  Verified {sname}")
     print()
 
-    # 6. Table 7: Regional subsamples & Surface attribution
-    print("[6] Table 7: Regional Subsamples & Surface Attribution (Note: US is a subset of Non-IN)")
+    # 6. Table 7: Regional subsamples & Template-source attribution
+    print("[6] Table 7: Regional Subsamples & Template-Source Attribution (Note: US is a subset of Non-IN)")
+    for r in records:
+        if r["Main status"] == "Include" and r["Polarity"] in ("+", "-"):
+            assert r["Template source"] in ("External", "Narrative"), (
+                f"Missing/invalid Template source on {r['ID']}: {r.get('Template source')!r}"
+            )
+        else:
+            assert not r.get("Template source", "").strip(), (
+                f"Unexpected Template source on {r['ID']}: {r.get('Template source')!r}"
+            )
+
     exp_t7 = [
-        ("US: ENTER", "ENTER", lambda r: r["Country"] == "US", (568, 247, 141, 314, 154, 90, 87, 59, 255)),
+        ("US: ENTER", "ENTER", lambda r: r["Country"] == "US", (568, 247, 141, 314, 154, 90, 87, 19, 255)),
         ("US: LEAVE", "LEAVE", lambda r: r["Country"] == "US", (21, 3, 10, 8, 5, 8, 10, 7, 17)),
-        ("Non-IN: ENTER", "ENTER", lambda r: r["Country"] != "IN", (928, 372, 240, 540, 218, 153, 140, 94, 427)),
+        ("Non-IN: ENTER", "ENTER", lambda r: r["Country"] != "IN", (928, 372, 240, 540, 218, 153, 140, 42, 427)),
         ("Non-IN: LEAVE", "LEAVE", lambda r: r["Country"] != "IN", (56, 11, 22, 25, 17, 14, 30, 21, 46)),
-        ("IN: ENTER", "ENTER", lambda r: r["Country"] == "IN", (46, 8, 22, 29, 5, 9, 11, 3, 26)),
+        ("IN: ENTER", "ENTER", lambda r: r["Country"] == "IN", (46, 8, 22, 29, 5, 9, 11, 1, 26)),
         ("IN: LEAVE", "LEAVE", lambda r: r["Country"] == "IN", (28, 2, 16, 5, 12, 9, 18, 13, 23)),
     ]
     for label, fam, pred, exp in exp_t7:
         sub = [r for r in (ent if fam == "ENTER" else lea) if pred(r)]
         ev = [r for r in sub if r["Polarity"] in ("+", "-")]
-        ext = sum(1 for r in ev if is_external_voice(r["Voice"]))
+        ext = sum(1 for r in ev if r["Template source"] == "External")
         got = (
             len(sub),
             sum(1 for r in sub if r["Referent"] == "H"),
@@ -497,18 +507,23 @@ def main() -> int:
         print(
             f"  {label:<14s} n={n:3d} | H={pct(h,n):>5s} A={pct(a,n):>5s} "
             f"T={pct(t,n):>5s} R={pct(resp,n):>5s} C={pct(c,n):>5s} -={pct(neg,n):>5s} | "
-            f"Ext.voice={ex_n}/{ev_n} ({pct(ex_n, ev_n)})"
+            f"Ext.template={ex_n}/{ev_n} ({pct(ex_n, ev_n)})"
         )
-    # Overall attribution check
+    # Overall attribution check (Template source vs. Voice stance holder)
     ent_ev = [r for r in ent if r["Polarity"] in ("+", "-")]
     lea_ev = [r for r in lea if r["Polarity"] in ("+", "-")]
-    ent_ext = sum(1 for r in ent_ev if is_external_voice(r["Voice"]))
-    lea_ext = sum(1 for r in lea_ev if is_external_voice(r["Voice"]))
+    ent_ext = sum(1 for r in ent_ev if r["Template source"] == "External")
+    lea_ext = sum(1 for r in lea_ev if r["Template source"] == "External")
+    ent_rep_narr = sum(1 for r in ent_ev if r["Template source"] == "Narrative" and is_external_voice(r["Voice"]))
     lea_neu_int = sum(1 for r in lea if r["Polarity"] == "0" and not is_external_voice(r["Voice"]))
-    assert (ent_ext, len(ent_ev)) == (97, 453)
+    assert (ent_ext, len(ent_ev)) == (43, 453)
     assert (lea_ext, len(lea_ev)) == (34, 69)
+    assert ent_rep_narr == 57
     assert lea_neu_int == 8
-    print(f"  Overall evaluated (+/-) Ext. voice: ENTER={ent_ext}/453 ({pct(ent_ext,453)}), LEAVE={lea_ext}/69 ({pct(lea_ext,69)}); neutral LEAVE unattributed={lea_neu_int}/8")
+    print(
+        f"  Overall evaluated (+/-) Ext. template: ENTER={ent_ext}/453 ({pct(ent_ext,453)}), "
+        f"LEAVE={lea_ext}/69 ({pct(lea_ext,69)}); ENTER journalist-framed external stance={ent_rep_narr}; neutral LEAVE narrative={lea_neu_int}/8"
+    )
     print()
 
     # 7. 26-record alternative-coding sensitivity check
@@ -539,10 +554,35 @@ def main() -> int:
             f"  {fam}: n={orig_n}->{exp_inc}; neg={orig_neg}/{orig_n} ({pct(orig_neg,orig_n)}) "
             f"-> {exp_neg}/{exp_inc} ({pct(exp_neg,exp_inc)}); +={exp_pos}, 0={exp_zero}, ?={exp_unk}"
         )
+
+    # Extended LEAVE T/+ -> R/+ boundary sensitivity check (§3.3)
+    lea_r_base = [r for r in lea if r["Function"] == "R"]
+    lea_r_neg = sum(1 for r in lea_r_base if r["Polarity"] == "-")
+    for label, extra_ids, exp_neg, exp_den in [
+        ("V0879 only", {"V0879"}, 24, 30),
+        ("V0879+V0958+V1014", {"V0879", "V0958", "V1014"}, 24, 32),
+        ("V0879+V0958+V1014+V1005", {"V0879", "V0958", "V1014", "V1005"}, 24, 33),
+    ]:
+        moved = [r for r in lea if r["ID"] in extra_ids]
+        assert all(r["Function"] == "T" and r["Polarity"] == "+" for r in moved)
+        tot_den = len(lea_r_base) + len(moved)
+        assert (lea_r_neg, tot_den) == (exp_neg, exp_den)
+        print(f"  LEAVE T->R boundary ({label}): R neg = {lea_r_neg}/{tot_den} ({pct(lea_r_neg, tot_den)})")
     print()
 
     # 8. Slot productivity controls + 10,000 subsamples
     print("[8] Slot Productivity Controls & 10,000 Random Subsamples (n = 84, without replacement)")
+    for r in records:
+        if r["Main status"] == "Include":
+            expected_hl = head_lemma(r["Filler"], r["Syntax"])
+            assert r.get("Head lemma") == expected_hl, (
+                f"Head lemma mismatch on {r['ID']}: {r.get('Head lemma')!r} != {expected_hl!r}"
+            )
+        else:
+            assert not r.get("Head lemma", "").strip(), (
+                f"Unexpected Head lemma on {r['ID']}: {r.get('Head lemma')!r}"
+            )
+    print("  Verified per-record Head lemma column (1,058/1,058 Include rows match head_lemma())")
     ent_full = [norm_full(r["Filler"]) for r in ent]
     lea_full = [norm_full(r["Filler"]) for r in lea]
     ent_cn = [norm_full(r["Filler"]) for r in ent if r["Syntax"] == "CN"]
